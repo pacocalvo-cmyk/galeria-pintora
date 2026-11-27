@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<section style="text-align: center; padding: 3rem 1rem 4rem; border-bottom: 1px solid var(--border); margin-bottom: 3rem;">
+    <p style="font-family: system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); font-size: 0.82rem; margin-bottom: 0.75rem;">Colección Original</p>
+    <h1 style="font-size: 2.5rem; font-weight: normal; margin-bottom: 1rem;">Luz, materia y color sobre lienzo</h1>
+    <p style="max-width: 620px; margin: 0 auto 2rem; color: var(--muted); font-size: 1.1rem;">Obra pictórica original creada en estudio. Cada pieza es única y se entrega con certificado de autenticidad firmado por la artista.</p>
+    <a href="{{ path('app_obras') }}" class="btn">Explorar catálogo completo</a>
+</section>
+
+<h2 style="font-weight: normal; margin-bottom: 1.75rem;">Obras destacadas</h2>
+{% if destacadas is empty %}
+    <p style="color: var(--muted);">Aún no hay obras publicadas. Añade la primera desde el <a href="{{ path('admin') }}" style="text-decoration: underline;">panel de administración</a>.</p>
+{% else %}
+    <div class="grid">
+        {% for obra in destacadas %}
+            <article class="card">
+                <a href="{{ path('app_obra_detalle', {id: obra.id}) }}">
+                    {% if obra.imagen %}
+                        <img src="{{ asset('uploads/obras/' ~ obra.imagen) }}" alt="{{ obra.titulo }}">
+                    {% else %}
+                        <div style="height: 280px; background: #eae7e1; display: flex; align-items: center; justify-content: center; color: var(--muted);">Sin imagen</div>
+                    {% endif %}
+                </a>
+                <div class="card-body">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span class="badge badge-{{ obra.estado }}">{{ obra.estado }}</span>
+                            {% if obra.precio and obra.estado != 'vendida' %}
+                                <strong style="font-family: system-ui, sans-serif;">{{ obra.precio }} €</strong>
+                            {% endif %}
+                        </div>
+                        <h3 style="font-weight: normal; font-size: 1.25rem; margin-bottom: 0.25rem;"><a href="{{ path('app_obra_detalle', {id: obra.id}) }}">{{ obra.titulo }}</a></h3>
+                        <p style="color: var(--muted); font-size: 0.92rem;">{{ obra.tecnica }}{% if obra.dimensiones %} · {{ obra.dimensiones }}{% endif %}</p>
+                    </div>
+                    <div style="margin-top: 1.25rem;">
+                        <a href="{{ path('app_obra_detalle', {id: obra.id}) }}" class="btn btn-outline" style="width: 100%; text-align: center;">Ver ficha</a>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}
