@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{ importmap('app') }}
     <title>{% block title %}Estudio de Arte — Galería y Obra Original{% endblock %}</title>
     <style>
         :root {
@@ -52,13 +53,16 @@
                 <a href="{{ path('app_obras') }}">Obras</a>
                 <a href="{{ path('app_biografia') }}">Biografía</a>
                 <a href="{{ path('app_contacto') }}">Contacto</a>
-                <a href="{{ path('admin') }}" style="color: var(--muted);">Admin</a>
+                {% if is_granted('ROLE_ADMIN') %}<a href="{{ path('admin') }}" style="color: var(--muted);">Admin</a>{% endif %}
             </nav>
         </div>
     </header>
     <main>
         {% for msg in app.flashes('success') %}
             <div class="flash">{{ msg }}</div>
+        {% endfor %}
+        {% for msg in app.flashes('error') %}
+            <div class="flash" style="background:#fff3f3;border-color:var(--sold);">{{ msg }}</div>
         {% endfor %}
         {% block body %}{% endblock %}
     </main>

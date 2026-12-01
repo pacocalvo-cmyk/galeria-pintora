@@ -10,7 +10,7 @@
 
 <h2 style="font-weight: normal; margin-bottom: 1.75rem;">Obras destacadas</h2>
 {% if destacadas is empty %}
-    <p style="color: var(--muted);">Aún no hay obras publicadas. Añade la primera desde el <a href="{{ path('admin') }}" style="text-decoration: underline;">panel de administración</a>.</p>
+    <p style="color: var(--muted);">Aún no hay obras disponibles para mostrar.</p>
 {% else %}
     <div class="grid">
         {% for obra in destacadas %}

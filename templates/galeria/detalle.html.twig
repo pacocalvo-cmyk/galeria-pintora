@@ -32,26 +32,15 @@
         {% endif %}
 
         {% if obra.estado != 'vendida' %}
-            <h2 style="font-weight: normal; font-size: 1.35rem; margin-bottom: 1rem;">Consultar o reservar esta obra</h2>
-            <form method="post" class="box">
-                <div>
-                    <label>Tu nombre *</label>
-                    <input type="text" name="nombre" required>
-                </div>
-                <div>
-                    <label>Correo electrónico *</label>
-                    <input type="email" name="email" required>
-                </div>
-                <div>
-                    <label>Teléfono (opcional)</label>
-                    <input type="text" name="telefono">
-                </div>
-                <div>
-                    <label>Mensaje *</label>
-                    <textarea name="mensaje" rows="4" required>Hola, me interesa la obra "{{ obra.titulo }}". Me gustaría recibir más información sobre su disponibilidad y envío.</textarea>
-                </div>
-                <button type="submit" class="btn">Enviar solicitud</button>
-            </form>
+            <h2 style="font-weight: normal; font-size: 1.35rem; margin-bottom: 1rem;">{{ obra.estado == 'reservada' ? 'Consultar disponibilidad de esta obra' : 'Consultar o reservar esta obra' }}</h2>
+            {{ form_start(form, {attr: {class: 'box'}}) }}
+                {{ form_row(form.nombre, {label: 'Tu nombre *'}) }}
+                {{ form_row(form.email) }}
+                {{ form_row(form.telefono) }}
+                {{ form_row(form.mensaje) }}
+                {{ form_widget(form.website) }}
+                <button type="submit" class="btn">{{ obra.estado == 'reservada' ? 'Enviar consulta' : 'Enviar solicitud' }}</button>
+            {{ form_end(form) }}
         {% else %}
             <p style="padding: 1rem; background: #f3ecec; border-left: 4px solid var(--sold); font-family: system-ui, sans-serif;">Esta obra ya forma parte de una colección privada. Si te gusta este estilo, puedes <a href="{{ path('app_contacto') }}" style="text-decoration: underline;">solicitar un encargo personalizado</a>.</p>
         {% endif %}

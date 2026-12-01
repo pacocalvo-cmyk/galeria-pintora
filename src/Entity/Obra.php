@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\ObraRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ObraRepository::class)]
 class Obra
@@ -15,12 +16,16 @@ class Obra
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 255)]
     private ?string $titulo = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $descripcion = null;
 
     #[ORM\Column(length: 100)]
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 100)]
     private ?string $tecnica = null;
 
     #[ORM\Column(length: 100, nullable: true)]
@@ -36,6 +41,7 @@ class Obra
     private ?string $imagen = null;
 
     #[ORM\Column(length: 50)]
+    #[Assert\Choice(choices: ['disponible', 'reservada', 'vendida'])]
     private string $estado = 'disponible';
 
     #[ORM\Column]
