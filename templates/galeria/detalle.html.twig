@@ -3,47 +3,48 @@
 {% block title %}{{ obra.titulo }} — Estudio de Arte{% endblock %}
 
 {% block body %}
-<p style="margin-bottom: 1.5rem; font-family: system-ui, sans-serif; font-size: 0.9rem;"><a href="{{ path('app_obras') }}">← Volver al catálogo</a></p>
+<a href="{{ path('app_obras') }}" class="back-link">← Volver al catálogo</a>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; align-items: start;">
-    <div>
+<div class="detail-grid">
+    <div class="artwork-frame">
         {% if obra.imagen %}
-            <img src="{{ asset('uploads/obras/' ~ obra.imagen) }}" alt="{{ obra.titulo }}" style="width: 100%; border: 1px solid var(--border); background: #fff;">
+            <img src="{{ asset('uploads/obras/' ~ obra.imagen) }}" alt="{{ obra.titulo }}">
         {% else %}
-            <div style="height: 400px; background: #eae7e1; display: flex; align-items: center; justify-content: center; color: var(--muted);">Sin imagen</div>
+            <div class="card-placeholder" style="height: 400px;">Sin imagen</div>
         {% endif %}
     </div>
 
     <div>
-        <span class="badge badge-{{ obra.estado }}" style="margin-bottom: 0.75rem;">{{ obra.estado }}</span>
-        <h1 style="font-weight: normal; font-size: 2.1rem; margin-bottom: 0.5rem;">{{ obra.titulo }}</h1>
+        <span class="badge badge-{{ obra.estado }}">{{ obra.estado }}</span>
+        <h1 class="detail-title">{{ obra.titulo }}</h1>
+
         {% if obra.precio and obra.estado != 'vendida' %}
-            <p style="font-family: system-ui, sans-serif; font-size: 1.4rem; margin-bottom: 1.25rem;"><strong>{{ obra.precio }} €</strong> <span style="font-size: 0.85rem; color: var(--muted);">(IVA incl., envío a consultar)</span></p>
+            <p class="detail-price">
+                {{ obra.precio|number_format(0, ',', '.') }} €
+                <small>(IVA incl., envío a consultar)</small>
+            </p>
         {% endif %}
 
-        <ul style="list-style: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1rem 0; margin-bottom: 1.5rem; font-family: system-ui, sans-serif; font-size: 0.95rem; display: grid; gap: 0.4rem;">
-            <li><strong>Técnica:</strong> {{ obra.tecnica }}</li>
-            {% if obra.dimensiones %}<li><strong>Dimensiones:</strong> {{ obra.dimensiones }}</li>{% endif %}
-            {% if obra.anio %}<li><strong>Año:</strong> {{ obra.anio }}</li>{% endif %}
+        <ul class="specs-list">
+            <li><span>Técnica</span><strong>{{ obra.tecnica }}</strong></li>
+            {% if obra.dimensiones %}<li><span>Dimensiones</span><strong>{{ obra.dimensiones }}</strong></li>{% endif %}
+            {% if obra.anio %}<li><span>Año</span><strong>{{ obra.anio }}</strong></li>{% endif %}
         </ul>
 
         {% if obra.descripcion %}
-            <p style="margin-bottom: 2rem; white-space: pre-line;">{{ obra.descripcion }}</p>
+            <p class="detail-desc">{{ obra.descripcion }}</p>
         {% endif %}
 
         {% if obra.estado != 'vendida' %}
-            <h2 style="font-weight: normal; font-size: 1.35rem; margin-bottom: 1rem;">{{ obra.estado == 'reservada' ? 'Consultar disponibilidad de esta obra' : 'Consultar o reservar esta obra' }}</h2>
+            <h2 class="inquiry-title">
+                {{ obra.estado == 'reservada' ? 'Consultar disponibilidad de esta obra' : 'Consultar o reservar esta obra' }}
+            </h2>
             {{ form_start(form, {attr: {class: 'box'}}) }}
-                {{ form_row(form.nombre, {label: 'Tu nombre *'}) }}
-                {{ form_row(form.email) }}
-                {{ form_row(form.telefono) }}
-                {{ form_row(form.mensaje) }}
-                {{ form_widget(form.website) }}
-                <button type="submit" class="btn">{{ obra.estado == 'reservada' ? 'Enviar consulta' : 'Enviar solicitud' }}</button>
+                {{ form_widget(form) }}
+                <button type="submit" class="btn">Enviar consulta</button>
             {{ form_end(form) }}
-        {% else %}
-            <p style="padding: 1rem; background: #f3ecec; border-left: 4px solid var(--sold); font-family: system-ui, sans-serif;">Esta obra ya forma parte de una colección privada. Si te gusta este estilo, puedes <a href="{{ path('app_contacto') }}" style="text-decoration: underline;">solicitar un encargo personalizado</a>.</p>
         {% endif %}
     </div>
 </div>
 {% endblock %}
+

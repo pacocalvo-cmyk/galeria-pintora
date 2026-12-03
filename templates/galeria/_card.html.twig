@@ -1,0 +1,28 @@
+<article class="card">
+    <a href="{{ path('app_obra_detalle', {id: obra.id}) }}" class="card-img-wrap">
+        {% if obra.imagen %}
+            <img src="{{ asset('uploads/obras/' ~ obra.imagen) }}" alt="{{ obra.titulo }}" loading="lazy">
+        {% else %}
+            <div class="card-placeholder">Sin imagen</div>
+        {% endif %}
+    </a>
+    <div class="card-body">
+        <div>
+            <div class="card-top">
+                <span class="badge badge-{{ obra.estado }}">{{ obra.estado }}</span>
+                {% if obra.precio and obra.estado != 'vendida' %}
+                    <span class="card-price">{{ obra.precio|number_format(0, ',', '.') }} €</span>
+                {% endif %}
+            </div>
+            <h3 class="card-title">
+                <a href="{{ path('app_obra_detalle', {id: obra.id}) }}">{{ obra.titulo }}</a>
+            </h3>
+            <p class="card-meta">{{ obra.tecnica }}{% if obra.dimensiones %} · {{ obra.dimensiones }}{% endif %}</p>
+        </div>
+        <div class="card-action">
+            <a href="{{ path('app_obra_detalle', {id: obra.id}) }}" class="btn btn-outline">
+                {{ ctaText|default('Ver ficha') }}
+            </a>
+        </div>
+    </div>
+</article>

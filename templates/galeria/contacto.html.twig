@@ -3,14 +3,18 @@
 {% block title %}Contacto y Encargos — Estudio de Arte{% endblock %}
 
 {% block body %}
-<div style="max-width: 640px; margin: 0 auto;">
-    <h1 style="font-weight: normal; font-size: 2.2rem; margin-bottom: 0.75rem;">Contacto y encargos</h1>
-    <p style="color: var(--muted); margin-bottom: 2rem;">¿Te interesa una obra a medida, organizar una exposición o consultar detalles sobre envíos internacionales? Escríbeme directamente.</p>
+<div class="form-wrap">
+    <p class="eyebrow">Atención Directa</p>
+    <h1 class="page-title">Contacto y encargos</h1>
+    <p class="body-muted">
+        ¿Te interesa una obra a medida, organizar una exposición o consultar detalles sobre envíos internacionales? Escríbeme directamente.
+    </p>
+
     {{ form_start(form, {attr: {class: 'box'}}) }}
-        {{ form_row(form.nombre) }}
-        {{ form_row(form.email) }}
-        {{ form_row(form.telefono) }}
-        {{ form_row(form.mensaje) }}
+        {{ form_row(form.nombre, {label: 'Nombre completo'}) }}
+        {{ form_row(form.email, {label: 'Correo electrónico'}) }}
+        {{ form_row(form.telefono, {label: 'Teléfono (opcional)'}) }}
+        {{ form_row(form.mensaje, {label: 'Mensaje o consulta', attr: {rows: 5}}) }}
         {{ form_widget(form.website) }}
         <button type="submit" class="btn">Enviar mensaje</button>
     {{ form_end(form) }}
